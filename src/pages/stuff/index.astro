@@ -1,32 +1,28 @@
 ---
+import Theme from "@/components/Theme.astro";
 import Default from "@/layouts/Default.astro";
 import { fetchCraftAPI } from "@/utilities/craft";
 
-const stuffPages = await fetchCraftAPI("api/stuff/pages");
-// TODO: Massively improve this design and consider what actual layout it should use
+const themes = await fetchCraftAPI("api/stuff/pages");
 ---
 
 <Default title="Stuff">
 	<main data-layout="container stack">
 		<header data-layout="stack">
-			<h1>Just A Bunch of Stuff</h1>
-			<p>Not quite articles, too personal for notes, this is all of the <em>stuff</em> that doesn't quite fit anywhere else. Evergreen lists that capture my personal thoughts and experiences, updated in a distinctly ad hoc way. (And some of them double as <a href="https://slashpages.net/">slash pages</a>.)</p>
-			<hr>
+			<h1>A Big Ol' Bunch of Stuff</h1>
+			<p>
+				Not quite articles, too personal for notes, this is all of the{" "}
+				<em>stuff</em> that doesn't quite fit anywhere else. Evergreen lists
+				that capture my personal thoughts and experiences, updated in a
+				distinctly ad hoc way. (And some of them double as{" "}
+				<a href="https://slashpages.net/">slash pages</a>.)
+			</p>
+			<hr />
 		</header>
 		<section data-layout="stack">
-			<h2>General</h2>
-			<ul role="list" data-layout="stack">
-				{
-					stuffPages.map((page: any) => {
-						return (
-							<li>
-								<a href={`/stuff/${page.slug}`}>Stuff {page.title}</a>
-								<Fragment set:html={page.blurb} />
-							</li>
-						);
-					})
-				}
-			</ul>
+			{themes.map((theme: any) => (
+				<Theme theme={theme} />
+			))}
 		</section>
 	</main>
 </Default>
@@ -48,10 +44,8 @@ const stuffPages = await fetchCraftAPI("api/stuff/pages");
 		/* Page header */
 		header {
 			max-inline-size: var(--content-max-size);
-			margin-block-end: 32px;
-			padding-block: 32px;
-			background-color: #fff;
-			border-radius: 5px;
+			margin-block-end: clamp(16px, calc(1vw + 8px), 32px);
+			padding-block: 16px 32px;
 			place-content: center;
 			place-items: center;
 			text-align: center;
@@ -77,20 +71,51 @@ const stuffPages = await fetchCraftAPI("api/stuff/pages");
 		/* Page content */
 		& > section {
 			max-inline-size: var(--content-max-size);
-			padding: 32px;
-			padding-block-end: 48px;
-			background-color: #fff;
-			border-radius: 5px 5px 0 0;
+			padding-inline: clamp(0, calc(1vw + 8px), 32px);
+			padding-block-end: 64px;
+
+			h2,
+			h3 {
+				grid-column: 1;
+				font-size: 1rem;
+				line-height: 1.5;
+				color: var(--colour-text-faded);
+			}
 
 			h2 {
-				color: #909090;
+				&:not(:first-child) {
+					--gutter-override: 0.75rem;
+				}
+
+				text-transform: uppercase;
+			}
+
+			/* Blurb */
+			h2 + :global(p) {
+				font-style: italic;
+				color: var(--colour-text-faded);
 			}
 
 			ul {
+				grid-column: 2;
+
 				a {
 					display: block;
 					margin-block-end: 0.25em;
 					font-weight: bold;
+				}
+			}
+
+			@media (width >= 50rem) {
+				& {
+					display: grid;
+					grid-template-columns: 200px 1fr 200px;
+					max-inline-size: calc(var(--content-max-size) + 400px);
+
+					h2,
+					h3 {
+						text-align: end;
+					}
 				}
 			}
 		}
@@ -107,6 +132,4 @@ const stuffPages = await fetchCraftAPI("api/stuff/pages");
 			text-underline-offset: 0.25em;
 		}
 	}
-
-	
 </style>
