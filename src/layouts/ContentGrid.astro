@@ -80,6 +80,10 @@ const { title, meta } = Astro.props;
 </script>
 
 <style is:global>
+	body {
+		background-color: var(--colour-bg);
+	}
+
 	main {
 		container-name: content-grid;
 		container-type: inline-size;
@@ -93,9 +97,9 @@ const { title, meta } = Astro.props;
 		padding-block-end: var(--gutter-page);
 		padding-inline: var(--gutter-page);
 
-		/* TODO: Need to balance this out with Table of Contents going to the left and sticky, if possible */
-
-		/* TODO: Also still like having a mild breakout ability in the main flow of content, so perhaps do need to bring back margin/padding controls, or some kind of grid */
+		h1 {
+			color: var(--colour-accent);
+		}
 
 		& > article {
 			anchor-name: --content-stream;

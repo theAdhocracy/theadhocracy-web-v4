@@ -1,0 +1,25 @@
+---
+import Theme from "./Theme.astro";
+
+const { theme, depth = 0 } = Astro.props;
+const Heading = `h${Math.min(depth + 2, 6)}`; // used to set heading level via recursion
+---
+
+<Heading>{theme.title}</Heading>
+
+{theme.blurb && <Fragment set:html={theme.blurb} />}
+
+{theme.entries.length > 0 && (
+	<ul role="list" data-layout="stack">
+		{theme.entries.map((entry: any) => (
+			<li>
+				<a href={`/stuff/${entry.slug}`}>Stuff {entry.title}</a>
+				{entry.blurb && <Fragment set:html={entry.blurb} />}
+			</li>
+		))}
+	</ul>
+)}
+
+{theme.themes.map((child: any) => (
+	<Theme theme={child} depth={depth + 1} />
+))}
