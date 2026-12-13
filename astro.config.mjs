@@ -42,5 +42,6 @@ export default defineConfig({
 		// "/2016/[month]/[day]/[slug]": "/wrote/[slug]",
 		// "/2017/[month]/[day]/[slug]": "/wrote/[slug]",
 		// "/2018/[month]/[day]/[slug]": "/wrote/[slug]",
+		"/about": "/stuff/about-me",
 	}
 });
