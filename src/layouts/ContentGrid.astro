@@ -112,6 +112,34 @@ const { title, meta } = Astro.props;
 			}
 		}
 
+		/* Style non sequiturs (asides) within content e.g. warnings, info, spoilers, etc. */
+		.information {
+			place-self: center;
+			position: relative;
+			inline-size: 90%;
+			margin-block: 16px;
+			padding: 16px;
+			border-block: 1px solid var(--colour-border);
+
+			& :is(p, li, blockquote) {
+				margin-inline: auto;
+				font-size: 0.9rem;
+				line-height: 1.6;
+			}
+
+			&::before {
+				content: "";
+				position: absolute;
+				inset-inline-start: -1.5em;
+				inset-block-start: 50%;
+				transform: translateY(-50%);
+				width: 1em;
+				aspect-ratio: 1;
+				background-color: currentColor;
+				mask: url("/icons/info.svg") center / contain no-repeat;
+			}
+		}
+
 		/* Style Table of Contents */
 		nav:has(#toc-heading) {
 			details summary {
@@ -279,7 +307,7 @@ const { title, meta } = Astro.props;
 		}
 
 		/* Set sidenotes and adverts to sidebar */
-		aside {
+		:is([data-sidenote] aside, [data-advert]) {
 			anchor-name: --aside;
 
 			position: absolute;
