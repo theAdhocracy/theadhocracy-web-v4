@@ -32,4 +32,23 @@ if (!page) {
 	main {
 		--colour-accent: var(--pink);
 	}
+
+	/* Highlighted items */
+	:global(.highlight) {
+		--gutter: 1rem;
+		--gap: 1rem;
+
+		& > :global(:is(h2, h3, h4, h5, h6):first-child) {
+			position: relative;
+
+			&:global(::before) {
+				content: "★" / "Top Pick:";
+				position: absolute;
+				inset-block-start: -0.15em;
+				inset-inline-start: -1.25em;
+				font-size: 1.25em;
+				color: var(--colour-accent);
+			}
+		}
+	}
 </style>
