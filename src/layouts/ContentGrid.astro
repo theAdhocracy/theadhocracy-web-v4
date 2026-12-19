@@ -101,6 +101,14 @@ const { title, meta } = Astro.props;
 			color: var(--colour-accent);
 		}
 
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			color: var(--colour-text-faded);
+		}
+
 		& > article {
 			anchor-name: --content-stream;
 			counter-reset: sidenotes;
@@ -120,11 +128,13 @@ const { title, meta } = Astro.props;
 			margin-block: 16px;
 			padding: 16px;
 			border-block: 1px solid var(--colour-border);
+			color: var(--colour-text-faded);
 
 			& :is(p, li, blockquote) {
 				margin-inline: auto;
 				font-size: 0.9rem;
 				line-height: 1.6;
+				color: var(--colour-text-faded);
 			}
 
 			&::before {
