@@ -31,23 +31,25 @@ if (!page) {
 <style>
 	main {
 		--colour-accent: var(--pink);
+		--colour-secondary: var(--orange);
 	}
 
 	/* Highlighted items */
 	:global(.highlight) {
 		--gutter: 1rem;
-		--gap: 1rem;
+		--gap: 1.5rem;
 
 		& > :global(:is(h2, h3, h4, h5, h6):first-child) {
 			position: relative;
 
 			&:global(::before) {
-				content: "★" / "Top Pick:";
+				content: "" / "Top Pick:";
 				position: absolute;
-				inset-block-start: -0.15em;
-				inset-inline-start: -1.25em;
-				font-size: 1.25em;
-				color: var(--colour-accent);
+				block-size: 1em;
+				aspect-ratio: 1;
+				inset-inline-start: -1.6em;
+				background-color: var(--colour-accent);
+				mask: url("/icons/star.svg") center / contain no-repeat;
 			}
 		}
 	}
