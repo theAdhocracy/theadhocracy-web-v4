@@ -153,6 +153,8 @@ const { title, meta } = Astro.props;
 		/* Style Table of Contents */
 		nav:has(#toc-heading) {
 			details summary {
+				margin-block-end: 0.5rem;
+
 				h2::after {
 					content: "↕";
 					display: inline-block;
@@ -222,7 +224,7 @@ const { title, meta } = Astro.props;
 
 			/* Provide a bit more beathing room after sidenotes; except for multiple stacked sidenotes, have these squish together */
 			& > *:not(aside) + aside {
-				margin-block-start: calc(2 * var(--gap));
+				--gap: 1rem;
 			}
 		}
 
