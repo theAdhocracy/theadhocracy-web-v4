@@ -32,4 +32,31 @@ if (!page) {
 	main {
 		--colour-accent: var(--pink);
 	}
+
+	/* Highlighted items */
+	:global(.highlight) {
+		--gutter: 1rem;
+		--gap: 1.5rem;
+
+		& > :global(:is(h2, h3, h4, h5, h6):first-child) {
+			position: relative;
+
+			&:global(::before) {
+				content: "" / "Top Pick:";
+				display: inline-block;
+				block-size: 1em;
+				aspect-ratio: 1;
+				margin-inline-end: 0.5em;
+				background-color: var(--colour-accent);
+				mask: url("/icons/star.svg") center / contain no-repeat;
+			}
+		}
+	}
+
+	@container content-grid (width >= 100ch) {
+		:global(.highlight > :global(:is(h2, h3, h4, h5, h6):first-child)::before) {
+			position: absolute;
+			inset-inline-start: -1.6em;
+		}
+	}
 </style>

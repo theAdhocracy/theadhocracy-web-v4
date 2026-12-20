@@ -101,6 +101,14 @@ const { title, meta } = Astro.props;
 			color: var(--colour-accent);
 		}
 
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			color: var(--colour-text-faded);
+		}
+
 		& > article {
 			anchor-name: --content-stream;
 			counter-reset: sidenotes;
@@ -112,9 +120,41 @@ const { title, meta } = Astro.props;
 			}
 		}
 
+		/* Style non sequiturs (asides) within content e.g. warnings, info, spoilers, etc. */
+		.information {
+			place-self: center;
+			position: relative;
+			inline-size: 90%;
+			margin-block: 16px;
+			padding: 16px;
+			border-block: 1px solid var(--colour-border);
+			color: var(--colour-text-faded);
+
+			& :is(p, li, blockquote) {
+				margin-inline: auto;
+				font-size: 0.9rem;
+				line-height: 1.6;
+				color: var(--colour-text-faded);
+			}
+
+			&::before {
+				content: "";
+				position: absolute;
+				inset-inline-start: -1.5em;
+				inset-block-start: 50%;
+				transform: translateY(-50%);
+				width: 1em;
+				aspect-ratio: 1;
+				background-color: currentColor;
+				mask: url("/icons/info.svg") center / contain no-repeat;
+			}
+		}
+
 		/* Style Table of Contents */
 		nav:has(#toc-heading) {
 			details summary {
+				margin-block-end: 0.5rem;
+
 				h2::after {
 					content: "↕";
 					display: inline-block;
@@ -184,7 +224,7 @@ const { title, meta } = Astro.props;
 
 			/* Provide a bit more beathing room after sidenotes; except for multiple stacked sidenotes, have these squish together */
 			& > *:not(aside) + aside {
-				margin-block-start: calc(2 * var(--gap));
+				--gap: 1rem;
 			}
 		}
 
@@ -279,7 +319,7 @@ const { title, meta } = Astro.props;
 		}
 
 		/* Set sidenotes and adverts to sidebar */
-		aside {
+		:is([data-sidenote] aside, [data-advert]) {
 			anchor-name: --aside;
 
 			position: absolute;
